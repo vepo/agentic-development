@@ -1,0 +1,42 @@
+---
+description: Keep documentation in sync with behaviour
+globs:
+  - 'docs/**'
+  - 'README.md'
+  - 'ARCHITECTURE.md'
+  - 'feature/**'
+alwaysApply: false
+---
+
+# Documentation
+
+## Before changing API or user-visible behaviour
+
+1. Skim [AGENTS.md](../../AGENTS.md) doc map.
+2. Update the **lowest complexity** doc that covers the change.
+
+## After changes — update when relevant
+
+| Change | Update |
+|--------|--------|
+| Domain term or invariant | `docs/domain-specification.md` |
+| UI route / capability | `docs/feature-catalog.md` |
+| Schema / explorability seed | Dev seed path from [project-profile.mdc](project-profile.mdc) |
+| API surface | Project API docs (if any) |
+| Package / system map | `ARCHITECTURE.md` |
+| Transversal decision | `docs/adr/` |
+| User-facing feature pitch | `README.md` — [readme.mdc](readme.mdc) |
+
+## Complexity order
+
+1. domain-specification
+2. feature-catalog
+3. API / contract docs (if present)
+4. ARCHITECTURE
+5. README
+
+## Quality
+
+- Grep docs after renames
+- Cross-link; avoid duplicating large blocks
+- Related: [docs-sync](../agents/docs-sync.md)

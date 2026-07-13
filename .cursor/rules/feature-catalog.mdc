@@ -1,0 +1,20 @@
+---
+description: Keep feature-catalog in sync when capabilities or routes change
+alwaysApply: true
+---
+
+# Feature catalog
+
+[docs/feature-catalog.md](../../docs/feature-catalog.md) is the canonical capability / UI index.
+
+## When to update
+
+| Trigger | Action |
+|---------|--------|
+| New route or capability | Add row (audience, path, steps) |
+| Route removed/renamed | Update or remove |
+| Seed / personas change | Update Dev personas section if present |
+
+## Do not duplicate
+
+Link to ARCHITECTURE and API docs for stack and endpoints. Catalog is **click paths / capabilities**, not full API signatures.

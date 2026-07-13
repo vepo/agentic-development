@@ -1,0 +1,69 @@
+---
+description: ADR — when and how to record architecture decisions
+alwaysApply: true
+---
+
+# Architecture Decision Records (ADR)
+
+Transversal decisions live in [docs/adr/](../../docs/adr/). Template: [docs/adr/template.md](../../docs/adr/template.md). Index: [docs/adr/README.md](../../docs/adr/README.md).
+
+**Manual acceptance and reopen only** — see [development-process.mdc](development-process.mdc). The agent **never** sets `Accepted` or `Reopened` without an explicit user message.
+
+## Status
+
+| Status | Meaning |
+|--------|---------|
+| `Proposed` | Draft by agent |
+| `Under Review` | Review before first acceptance |
+| `Accepted` | In force |
+| `Reopened` | Was Accepted; user reopened with justification |
+| `Rejected` | Not adopted |
+| `Superseded` | Replaced by another ADR |
+| `Deprecated` | Not recommended; history kept |
+
+## Manual acceptance
+
+| Status | Who sets |
+|--------|----------|
+| `Proposed`, `Under Review` | Agent or user while drafting |
+| **`Accepted`**, **`Rejected`**, **`Superseded`**, **`Reopened`** | **Human only** — explicit chat message |
+
+**Agent must:** draft to `Proposed` → **stop** → ask for acceptance → update only after phrases like "Aceito o ADR-NNNN" / "Accept ADR-NNNN".
+
+**Forbidden:** auto-accept because the requirement was in the user message; accept after AQ answers; edit `Accepted` bodies without reopen.
+
+## Reopen
+
+User reopens **with justification** → `Reopened` + Changelog → edit body → stop for new acceptance → `Accepted` again. Large scope change → new ADR + previous `Superseded`.
+
+## Changelog (required on every ADR)
+
+```markdown
+## Changelog
+
+| Date | Event | Detail |
+|------|-------|--------|
+| YYYY-MM-DD | proposed | Initial draft. |
+| YYYY-MM-DD | accepted | Manual user acceptance. |
+```
+
+Valid events: `proposed`, `accepted`, `reopened`, `rejected`, `superseded`, `deprecated`, `amended`.
+
+## When to create an ADR
+
+| Situation | Action |
+|-----------|--------|
+| Affects stack, packages, cross-context integration, transversal security | New ADR `Proposed` |
+| AQ answer with impact beyond one feature | New ADR or edit non-Accepted ADR |
+| Design local to one feature | Feature **Architecture** only |
+| Invalidates Accepted ADR (large) | New ADR; old → `Superseded` |
+| Refine Accepted ADR (same theme) | Reopen with justification |
+
+## Lifecycle
+
+1. Copy template → `docs/adr/NNNN-title.md`
+2. Status `Proposed`; Changelog `proposed`
+3. Fill Drivers, Options, Analysis, Recommendation
+4. Wait for manual acceptance
+5. `Accepted` + Changelog + update README index
+6. Link from feature Architecture and ARCHITECTURE.md when useful

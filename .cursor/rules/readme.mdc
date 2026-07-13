@@ -1,0 +1,35 @@
+---
+description: Keep README features, stack, and quick start accurate
+alwaysApply: true
+---
+
+# README maintenance
+
+`README.md` is the public face of the project. Keep it accurate when capabilities or onboarding change.
+
+## When to update
+
+| Trigger | Action |
+|---------|--------|
+| New user-facing feature | Features section bullet |
+| Feature removed/renamed | Update or remove bullet |
+| Stack change | Tech stack |
+| Dev startup / URLs change | Quick start |
+| New top-level doc agents need | Documentation table |
+
+## README vs other docs
+
+| README | Elsewhere |
+|--------|-----------|
+| Pitch, stack, quick start | — |
+| Feature bullets | feature-catalog for routes/steps |
+| Doc index links | Full detail in linked docs |
+
+Do not duplicate large route or API tables in README.
+
+## Finish checklist (user-visible features)
+
+1. Update feature-catalog
+2. Update dev seed if the project uses one ([development-experience.mdc](development-experience.mdc))
+3. Update README Features
+4. Update domain-spec if vocabulary changed

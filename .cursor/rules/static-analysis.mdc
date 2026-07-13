@@ -1,0 +1,42 @@
+---
+description: Finish gate — local verify, lint, working-code invariant
+alwaysApply: true
+---
+
+# Static analysis — finish checklist
+
+**Working code only:** do not end development with a failing verify, broken build, or new linter errors in files you changed.
+
+Commands come from [project-profile.mdc](project-profile.mdc) (filled by `/startup`).
+
+## When to run
+
+- After production or test code changes
+- Skip for docs-only or rules-only edits
+
+## Required
+
+1. Run the **Verify** command from project-profile.
+2. If UI/frontend changed, run any extra frontend gates listed there.
+3. On changed source files, run IDE diagnostics (`ReadLints`) and fix **new** issues you introduced.
+4. Apply **Lint / format** when the project expects it before done.
+
+## What to fix
+
+1. Compile errors and test failures from verify
+2. Formatting violations
+3. New linter warnings in edited files
+4. Obvious smells you introduced
+
+Do not scope-creep into unrelated pre-existing debt unless trivial.
+
+## Do not finish while
+
+- Verify fails on your branch
+- Frontend build/test fails when those paths changed
+- You knowingly leave failing tests in touched code
+- Workspace would be non-runnable — revert or complete the fix loop
+
+## Report to the user
+
+Briefly note: verify (pass / fail fixed), format (ok / applied), linter (clean / fixed).

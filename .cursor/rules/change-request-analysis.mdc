@@ -1,0 +1,65 @@
+---
+description: Phase 1 — feature analysis before any implementation
+alwaysApply: true
+---
+
+# Feature analysis (phase 1)
+
+Part of [development-process.mdc](development-process.mdc). **No production or test code** until phases 1–4 are complete.
+
+Answering **FQ*n*** updates the feature doc only — not development approval and not ADR acceptance. Each answer triggers an **impact review**.
+
+Template: [feature/README.md](../../feature/README.md).
+
+## When required
+
+| Trigger | Analysis required |
+|---------|-------------------|
+| New behaviour, API, UI route, schema | Yes |
+| Refactor touching multiple packages or bounded contexts | Yes |
+| Bug fix with cross-feature side effects | Yes — append changelog entry |
+| Typo, comment-only, formatter, docs-only (no behaviour) | No — exempt |
+
+When phase 1 is required, **phase 2 (architecture) is also required**.
+
+## Process
+
+### 0. Resolve `<feature-slug>`
+
+Name a **high-level capability**, not a task.
+
+| Good | Bad |
+|------|-----|
+| `account-settings` | `add-password-validation` |
+| `ticket-import` | `fix-csv-parser-bug` |
+
+1. Name the capability (product area / feature-catalog row).
+2. Derive kebab-case slug (2–4 words).
+3. Search existing `feature/*.md`, feature-catalog, domain-spec.
+4. Extend a match, create a new file, or **ask** if unclear.
+
+### 1. Create or open `feature/<feature-slug>.md`
+
+### 2. Impact before coding
+
+- Bounded contexts / packages
+- **Wireframe** when UI is in scope (or N/A)
+- API / schema / tests / docs at high level
+- Risks; **FQ*n*** table (`open` | `answered` | `not valid`)
+- Initial **Feature checklist** (**FC1**, …; include **FCdev** when seed/docs explorability applies)
+
+**AQ*n*** belong in phase 2 — do not mix.
+
+### 3. Changelog
+
+One entry per discrete change request (append; do not rewrite history). Status starts `planned`.
+
+## Order
+
+```
+Feature analysis → architecture → task break → development approved → TDD → (review) → done
+```
+
+## During / after implementation
+
+Only in phase 5+: mark tasks, TC, FC; recheck FC before `done`; working-code invariant always applies.

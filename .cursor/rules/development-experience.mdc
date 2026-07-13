@@ -1,0 +1,29 @@
+---
+description: Local explorability — every shipped feature must be exercisable in dev
+alwaysApply: true
+---
+
+# Development experience
+
+## Principle
+
+Every shipped feature should be explorable locally without manual one-off setup.
+
+## Dev seed (when the project has one)
+
+If [project-profile.mdc](project-profile.mdc) defines a **Dev seed** path:
+
+- Update that seed in the **same session/PR** as schema or user-facing behaviour changes
+- Include **FCdev** / **Tdev** on feature changelog entries that touch persistence or local exploration
+- Never mark `done` with an empty happy path for a shipped feature
+
+If the project has **no** seed mechanism, record that in project-profile and skip FCdev/Tdev unless the team adds one.
+
+## Local run
+
+Use the **Run locally** command from project-profile. After seed or route changes, verify the happy path once when practical.
+
+## Related
+
+- [project-profile.mdc](project-profile.mdc)
+- Feature finish: [development-process.mdc](development-process.mdc)

@@ -1,0 +1,65 @@
+---
+description: Project-specific stack, concerns, and commands — written by /startup
+alwaysApply: true
+---
+
+# Project profile
+
+> **Status:** template — run `/startup` in the target project to replace this file.
+
+## Identity
+
+| Field | Value |
+|-------|-------|
+| Project name | `{{PROJECT_NAME}}` |
+| Process mode | `{{PROCESS_MODE}}` <!-- compact \| squad --> |
+| Primary languages | `{{LANGUAGES}}` |
+| Build system | `{{BUILD_SYSTEM}}` |
+| Package / module layout | `{{LAYOUT}}` |
+
+## Stack
+
+{{STACK_SUMMARY}}
+
+## Main concerns
+
+Priorities the agent must respect (from `/startup`):
+
+{{CONCERNS_LIST}}
+
+## Common commands
+
+| Action | Command |
+|--------|---------|
+| Verify (finish gate) | `{{VERIFY_CMD}}` |
+| Test | `{{TEST_CMD}}` |
+| Lint / format | `{{LINT_CMD}}` |
+| Run locally | `{{RUN_CMD}}` |
+| Other | `{{OTHER_CMDS}}` |
+
+## Source roots
+
+| Kind | Paths |
+|------|-------|
+| Production | `{{SRC_MAIN}}` |
+| Tests | `{{SRC_TEST}}` |
+| UI / frontend | `{{SRC_UI}}` |
+| Docs | `docs/**`, `feature/**`, `ARCHITECTURE.md`, `README.md` |
+| Dev seed (if any) | `{{DEV_SEED}}` |
+
+## Testing
+
+{{TESTING_NOTES}}
+
+## Architecture references
+
+- System map: `ARCHITECTURE.md` (create if missing)
+- ADRs: `docs/adr/`
+- Domain: `docs/domain-specification.md`
+- Feature catalog: `docs/feature-catalog.md`
+
+## Stack rules
+
+List project-specific `.mdc` rules created or expected after startup:
+
+{{STACK_RULES_LIST}}

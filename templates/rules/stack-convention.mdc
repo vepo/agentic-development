@@ -1,0 +1,23 @@
+---
+description: "{{LANG}} conventions for {{PROJECT_NAME}}"
+globs: "{{GLOBS}}"
+alwaysApply: false
+---
+
+# {{TITLE}}
+
+> Stub from `/startup`. Replace TODOs with real team conventions.
+
+## Must
+
+- TODO
+
+## Must not
+
+- TODO
+
+## Examples
+
+```text
+// TODO: good vs bad snippet
+```

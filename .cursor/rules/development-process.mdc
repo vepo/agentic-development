@@ -1,0 +1,151 @@
+---
+description: Mandatory agentic development process — feature analysis, architecture, tasks, approval, TDD, optional review
+alwaysApply: true
+---
+
+# Development process (mandatory)
+
+**No production or test code** until phases 1–4 are complete for the current changelog entry. Template: [feature/README.md](../../feature/README.md). Feature analysis: [change-request-analysis.mdc](change-request-analysis.mdc). Architecture + ADRs: [architecture-design.mdc](architecture-design.mdc), [adr.mdc](adr.mdc), [docs/adr/](../../docs/adr/).
+
+**Process mode** is set in [project-profile.mdc](project-profile.mdc):
+
+| Mode | Status path |
+|------|-------------|
+| **compact** | `planned` → `architecture-ready` → `tasks-ready` → `approved` → `in-progress` → `done` |
+| **squad** | same, plus `review-ready` before `done`, with role agents and human review approval |
+
+Default until `/startup` runs: treat as **compact**.
+
+Every agent **must** operate only in its assigned phase. Agent definitions: [.cursor/agents/](../../.cursor/agents/).
+
+## Strict phase gate
+
+Phases are **sequential and mandatory**. Never skip architecture, task break, or explicit task approval.
+
+### Open question kinds
+
+| Kind | Prefix | Phase | Decides |
+|------|--------|-------|---------|
+| **Feature question** | **FQ*n*** | 1 | Product scope, UX, wireframe, domain rules, user-visible behaviour |
+| **Architecture question** | **AQ*n*** | 2 | Packages, layers, APIs, schema, libraries, cross-context integration |
+
+Legacy undifferentiated **Q*n*** → treat as **FQ*n*** until updated.
+
+### Answering open questions ≠ development approval
+
+**Forbidden:** starting implementation because the user answered **FQ1**, **AQ2**, chose an option, said "yes", or clarified scope. Those only update the questions table — they do **not** authorize coding.
+
+### Manual acceptance only
+
+**An agent never accepts an ADR, approves tasks, approves review, or marks `done` on its own.**
+
+| Artefact | Agent may | User only |
+|----------|-----------|-----------|
+| **ADR** | `Proposed`, `Under Review`, `Reopened` (body after user reopens); fill Recommendation | **`Accepted`**, **`Rejected`**, **`Superseded`**, **`Reopened`** |
+| **Feature** | Phases 1–3; status up to `tasks-ready`; set `review-ready` (squad) after verify | **Phase 4:** approve task IDs; **done** (and review approval in squad) |
+| **FQ/AQ** | Record answer **if the user provided it** | Treat agent guesses as acceptance |
+
+**Counts as task approval:** "Approve T1–T8", "Go ahead with T1, T2, T5".
+
+**Does not count:** "implement it" without task IDs; ADR accepted without task IDs; silence after FQ/AQ.
+
+### Impact review when answering FQ/AQ (mandatory)
+
+1. **Record** the answer (`answered` or `not valid`).
+2. **Re-read and update** the feature doc: Impact, Risks, Wireframe, Architecture, ADRs, Feature checklist, Tasks, Test coverage, domain-spec, feature-catalog, and any project seed/docs listed in [project-profile.mdc](project-profile.mdc).
+3. **May open new** **FQ*n+1** / **AQ*n+1**.
+4. **Present** deltas; do not assume silence means approval.
+5. If blocking questions remain `open`, **stop** before phase 4.
+
+## Working code invariant
+
+**No development ends with non-working code.** Compile/tests for the touched scope must pass; the app must remain runnable.
+
+| Situation | Required action |
+|-----------|-----------------|
+| Task or session ending | Finish gate from [static-analysis.mdc](static-analysis.mdc) green |
+| Approved tasks incomplete | Keep **`in-progress`** — never `done` |
+| Partial work breaks build/tests | Fix forward **or** revert — do not stop on red |
+| Cannot finish in one session | Leave **`in-progress`** (or `review-ready`) with notes; workspace still **green** |
+
+**Forbidden:** marking `done` with failing tests; disabling tests to fake green.
+
+## Allowed edits by phase
+
+| Action | Phase | Allowed edits |
+|--------|-------|----------------|
+| Feature analysis, **FQ*n*** | 1 | `feature/*.md`, `docs/**` |
+| Domain vocabulary | 1b | `docs/domain-specification.md`, `feature/*.md` |
+| Architecture, **AQ*n***, ADR drafts | 2 | `feature/*.md`, `docs/**` (incl. `docs/adr/`) |
+| Answer **FQ*n*** / **AQ*n*** | 1 or 2 | docs only — **not** production/test source |
+| Task break | 3 | `feature/*.md` |
+| User approves task IDs | 4 | `feature/*.md` (approval line) |
+| TDD / squad implementation | 5 | source roots from project-profile |
+| Code review (squad, readonly) | 6 | `feature/*.md` (Review findings); squad fixes blockers |
+| User review approval + done | 7 / finish | `feature/*.md`; docs-sync |
+
+### Exempt changes
+
+Typo, comment-only, formatter, docs-only with **no** behaviour, schema, or cross-package impact — see [change-request-analysis.mdc](change-request-analysis.mdc). Still run the finish gate when code is touched.
+
+## Compact mode (5 phases)
+
+```
+1. Feature analysis → 2. Architecture → 3. Task break → 4. Development approved → 5. Development (TDD) → done
+```
+
+| Phase | Agent may | Agent must not |
+|-------|-----------|----------------|
+| **1** | Feature doc, Wireframe, FQ*n*, domain-spec | Write production/test source; skip architecture |
+| **2** | ADRs `Proposed`, Architecture, AQ*n* | Start implementation |
+| **3** | Feature checklist, Tasks, Test coverage → `tasks-ready` | Start implementation |
+| **4** | Record approval; status `approved` | Implement without task IDs |
+| **5** | TDD on **approved** tasks only; mark FC/TC; docs/seed | Skip tests; implement unapproved tasks; end on red |
+
+**Finish before `done`:** every approved task + Test coverage + Feature checklist recheck; verify green; docs updated; [development-experience.mdc](development-experience.mdc) seed rules if applicable.
+
+## Squad mode (7 phases)
+
+Same as compact through phase 4, then:
+
+| Phase | Primary agents | Notes |
+|-------|----------------|-------|
+| **1** | [product-owner](../agents/product-owner.md) | Feature analysis |
+| **1b** | [domain-model](../agents/domain-model.md) | Ubiquitous language or N/A |
+| **2** | [architect](../agents/architect.md) | ADRs + Architecture; stop for ADR acceptance |
+| **3** | [task-modeller](../agents/task-modeller.md) | Layer-tagged tasks when layers exist |
+| **4** | Human | Explicit task IDs |
+| **5** | Layer developers + [tdd-red](../agents/tdd-red.md) / [tdd-green](../agents/tdd-green.md) / [tdd-refactor](../agents/tdd-refactor.md) | Per approved task; leave green |
+| **6** | Reviewers (readonly) | Findings in feature doc; blockers fixed by squad |
+| **7** | Human + [docs-sync](../agents/docs-sync.md) | Review approval → `done` |
+
+Status values add **`review-ready`** between implementation and `done`.
+
+Task IDs may be layer-tagged (`T1-backend`, `T1-ui`, …) when the project defines layers in project-profile.
+
+## Status values
+
+| Status | Meaning |
+|--------|---------|
+| `planned` | Feature analysis in progress |
+| `architecture-ready` | Architecture complete; ready for task break |
+| `tasks-ready` | Awaiting task approval |
+| `approved` | User approved tasks; no code yet |
+| `in-progress` | Implementation — **must leave repo working** |
+| `review-ready` | Squad only — awaiting review |
+| `done` | Finish gate + checklist (+ review approval in squad) |
+
+## Agent behaviour summary
+
+| User request | Agent action |
+|--------------|--------------|
+| "Implement X" (no feature doc) | Phases 1→2→3 → **stop**; ask which tasks to approve |
+| User answers FQ/AQ only | Impact review; **do not code** |
+| "Aceito o ADR-NNNN" / "Accept ADR-NNNN" | Mark ADR Accepted + Changelog; **still no code** without task approval |
+| "Approve T1–T3" | Phase 5 on those tasks only |
+| "Implement it" (no task IDs) | Present task table; ask which IDs — **do not code** |
+| "Stop here" | `in-progress` + notes; fix or revert until verify passes |
+
+## Related
+
+- [change-request-analysis.mdc](change-request-analysis.mdc), [architecture-design.mdc](architecture-design.mdc), [adr.mdc](adr.mdc), [domain-model.mdc](domain-model.mdc), [static-analysis.mdc](static-analysis.mdc), [project-profile.mdc](project-profile.mdc)

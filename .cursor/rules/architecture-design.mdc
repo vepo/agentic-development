@@ -1,0 +1,63 @@
+---
+description: Phase 2 — architecture design with ADRs
+alwaysApply: true
+---
+
+# Architecture design (phase 2)
+
+Part of [development-process.mdc](development-process.mdc). **No production or test code** until phases 1–4 are complete.
+
+Answering **AQ*n*** updates docs only — not development approval. Each answer triggers an **impact review**.
+
+Canonical references: `ARCHITECTURE.md`, [docs/adr/](../../docs/adr/), [adr.mdc](adr.mdc), [project-profile.mdc](project-profile.mdc).
+
+## When required
+
+Every change that required feature analysis — **mandatory**. Docs-only exempt with feature analysis.
+
+## Preconditions
+
+- Phase 1 exit criteria met
+- Blocking **FQ*n*** are `answered` or `not valid`
+
+## Process
+
+### 1. Apply baseline ADRs
+
+Confirm design complies with Accepted ADRs. Do not contradict without a new ADR.
+
+### 2. Create or update ADRs for transversal decisions
+
+Per [adr.mdc](adr.mdc): new ADR → `Proposed`; edit `Accepted` only after user **reopens** with justification.
+
+### 3. Add or extend `## Architecture` on the feature doc
+
+Document feature-specific design. Minimum areas (adapt to stack):
+
+| Area | Document |
+|------|----------|
+| ADRs | Links to relevant ADRs (note status) |
+| Bounded contexts / modules | Contexts involved; dependency direction |
+| Packages / layers | Concrete placement per operation |
+| API / UI surface | Paths, contracts, screens — per project conventions |
+| Schema / persistence | Tables, migrations |
+| Cross-context integration | Events, shared services |
+| Tests | Unit, integration, e2e as applicable |
+
+Add stack-specific sections required by project-profile (e.g. component model, OpenAPI catalog).
+
+### 4. Track **AQ*n***
+
+When answered: impact review; transversal → ADR; local → feature Architecture only.
+
+### 5. Validate against project architecture rules
+
+Layering, bounded contexts, HTTP/UI contracts, migrations — whatever [project-profile.mdc](project-profile.mdc) lists.
+
+### 6. Set status and stop
+
+Status `architecture-ready`. Present Architecture, ADRs, open AQ*n*. **Stop.** **No code.**
+
+## Exit criteria
+
+Relevant ADRs linked; Architecture complete; blocking AQ resolved; status `architecture-ready`.

@@ -1,0 +1,39 @@
+---
+description: Domain model — ubiquitous language gate before and during changes
+alwaysApply: true
+---
+
+# Domain model
+
+## Location
+
+Domain specification MUST live in `docs/domain-specification.md` with a section **"Ubiquitous Language"** defining terms, meanings, and relationships.
+
+## Pre-change checklist
+
+Before implementing, complete [development-process.mdc](development-process.mdc) phases 1–4:
+
+1. Feature analysis + **FQ*n***
+2. Architecture + **AQ*n*** + ADRs (manual accept)
+3. Task break (`tasks-ready`)
+4. Explicit task approval (`approved`)
+5. Read domain-spec; question the change against vocabulary and invariants
+6. Update domain-spec **before code** when vocabulary or rules change (phase 1b / Domain Model agent)
+
+**Do not write code or tests until phases 1–4 are complete.** Answering FQ/AQ is not phase 4.
+
+## Coding rules
+
+Identifiers (types, methods, variables) MUST reflect ubiquitous language — domain names, not generic `ItemData`, `doUpdate`, `stateFlag`.
+
+## Testing rules
+
+Tests MUST use domain language. Prefer `should<Outcome>When<Scenario>()`.
+
+## Post-change
+
+- New concepts → Ubiquitous Language
+- Modified rules → invariants
+- New UI labels → feature-catalog + domain-spec when relevant
+
+If domain-spec is out of sync, fix it before treating the feature as done.
